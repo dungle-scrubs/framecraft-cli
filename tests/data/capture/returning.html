@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Framecraft returning fixture</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #FFFFFF;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 14px;
+  }
+  #note {
+    margin: 0;
+    height: 44px;
+  }
+  /* A fixed-size flat box at exact coordinates, so a capture's target
+     rectangle is exact. */
+  #seen {
+    position: absolute;
+    left: 0;
+    top: 44px;
+    width: 120px;
+    height: 40px;
+    background: #34C759;
+  }
+</style>
+</head>
+<body>
+  <p id="note">first visit</p>
+  <script>
+    // Appends #seen only when this profile has visited before: the page a
+    // kept Chrome profile answers with, once localStorage has landed in it.
+    if (localStorage.getItem("seen")) {
+      const seen = document.createElement("div");
+      seen.id = "seen";
+      seen.textContent = "seen";
+      document.body.appendChild(seen);
+    }
+    localStorage.setItem("seen", "yes");
+  </script>
+</body>
+</html>

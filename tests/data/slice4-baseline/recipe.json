@@ -1,0 +1,255 @@
+{
+  "version": 1,
+  "source": {
+    "sha256": "89b9c8c8f5f21a8d7bf0fad1cf119144455766f06996d20fbd1d69b259822ec1",
+    "width": 400,
+    "height": 300,
+    "format": "PNG"
+  },
+  "brief": "Slice 3 baseline: every layer a style can influence, with no style named.",
+  "crop": {
+    "x": 20,
+    "y": 10,
+    "width": 360,
+    "height": 280
+  },
+  "padding": {
+    "top": 90,
+    "right": 40,
+    "bottom": 60,
+    "left": 260
+  },
+  "background": {
+    "type": "linear",
+    "from": "#F7F3EC",
+    "to": "#EDE6DA",
+    "angle": 0
+  },
+  "frame": {
+    "corner_radius": 16,
+    "shadow": {
+      "offset_x": 0,
+      "offset_y": 18,
+      "blur": 40.0,
+      "color": "#3B2F20",
+      "opacity": 0.22
+    }
+  },
+  "spotlight": {
+    "opacity": 0.55,
+    "color": "#FFFFFF",
+    "blur_radius": 2.0,
+    "regions": [
+      {
+        "x": 60,
+        "y": 40,
+        "width": 120,
+        "height": 90,
+        "corner_radius": 14
+      }
+    ]
+  },
+  "arrows": [
+    {
+      "tail": {
+        "x": 100,
+        "y": 200
+      },
+      "tip": {
+        "x": 140,
+        "y": 120
+      }
+    },
+    {
+      "tail": {
+        "x": 150,
+        "y": 230
+      },
+      "tip": {
+        "x": 210,
+        "y": 140
+      },
+      "style": {
+        "template": "tapered-v1",
+        "color": "#E4572E",
+        "shaft_width": 14.0,
+        "head_size": 42.0,
+        "bend": -40.0,
+        "rounding": 3.0,
+        "border_width": 2.0,
+        "glow_sigma": 0.0
+      },
+      "layer": "canvas"
+    },
+    {
+      "note": {
+        "texts": [
+          2
+        ],
+        "badges": [
+          0
+        ]
+      },
+      "target": {
+        "x": 60,
+        "y": 40,
+        "width": 120,
+        "height": 90
+      },
+      "gap": 16,
+      "style": {
+        "template": "tapered-v1",
+        "color": "#E4572E",
+        "shaft_width": 14.0,
+        "head_size": 42.0,
+        "bend": 0.0,
+        "rounding": 3.0,
+        "border_width": 0.0,
+        "glow_sigma": 0.0
+      }
+    }
+  ],
+  "shapes": [
+    {
+      "type": "rect",
+      "x": 60,
+      "y": 40,
+      "width": 120,
+      "height": 90,
+      "corner_radius": 14,
+      "stroke": {
+        "color": "#E4572E",
+        "width": 4
+      },
+      "layer": "canvas"
+    },
+    {
+      "type": "ellipse",
+      "x": 220,
+      "y": 150,
+      "width": 90,
+      "height": 60,
+      "fill": {
+        "color": "#E4572E",
+        "opacity": 0.12
+      }
+    }
+  ],
+  "badges": [
+    {
+      "text": "1",
+      "at": {
+        "x": -200,
+        "y": 120
+      },
+      "diameter": 40,
+      "color": "#E4572E",
+      "text_color": "#FFFFFF",
+      "font": "sans",
+      "weight": 700,
+      "border": {
+        "color": "#1E1A16",
+        "width": 2
+      }
+    },
+    {
+      "text": "2",
+      "at": {
+        "x": 50,
+        "y": 250
+      },
+      "diameter": 28,
+      "color": "#1E1A16",
+      "text_color": "#FFFFFF",
+      "font": "mono",
+      "weight": 600
+    }
+  ],
+  "texts": [
+    {
+      "text": "SHIP IT",
+      "at": {
+        "x": -240,
+        "y": 20
+      },
+      "font": "mono",
+      "size": 22,
+      "weight": 500,
+      "color": "#E4572E",
+      "transform": "upper",
+      "tracking": 3.0
+    },
+    {
+      "text": "Deploy",
+      "at": {
+        "x": -240,
+        "y": 50
+      },
+      "font": "serif",
+      "size": 44,
+      "weight": 600,
+      "color": "#1E1A16",
+      "line_height": 1.1
+    },
+    {
+      "text": "Runs the pipeline",
+      "at": {
+        "x": -230,
+        "y": 150
+      },
+      "font": "sans",
+      "size": 22,
+      "weight": 400,
+      "color": "#5B544B",
+      "line_height": 1.35,
+      "plate": {
+        "color": "#1E1A16",
+        "padding": 8,
+        "corner_radius": 6
+      }
+    },
+    {
+      "text": "watch it",
+      "at": {
+        "x": 80,
+        "y": -60
+      },
+      "font": "hand",
+      "size": 40,
+      "weight": 700,
+      "color": "#B01822",
+      "underline": {
+        "color": "#E5484D",
+        "width": 4,
+        "style": "wave"
+      },
+      "align": "center"
+    },
+    {
+      "text": "a longer note that wraps at a max width",
+      "at": {
+        "x": -240,
+        "y": 230
+      },
+      "font": "sans",
+      "size": 20,
+      "weight": 400,
+      "color": "#5B544B",
+      "max_width": 180,
+      "glow": {
+        "color": "#FFC440",
+        "radius": 4.0
+      }
+    }
+  ],
+  "redactions": [
+    {
+      "x": 300,
+      "y": 20,
+      "width": 60,
+      "height": 24,
+      "mode": "fill",
+      "color": "#1E1A16"
+    }
+  ]
+}

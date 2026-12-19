@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "source_sha256": "81bd2a34fe96fe3730076a2b7239383abe87d19de5f1f5a0991ae29797c9466f",
+  "recipe_sha256": "b668c6cebebb4327e53b2608f8432aadcbdafe9c5324c726eb32a701f2f30700",
+  "output_sha256": "cb8521cb17eb6bdcceaa9d0b59e52bb9531c4e8ec1001af65b1e89754af410b0",
+  "source_size": [
+    480,
+    300
+  ],
+  "crop": {
+    "x": 0,
+    "y": 0,
+    "width": 480,
+    "height": 300
+  },
+  "padding": 0,
+  "background": "#FFFFFF",
+  "output_size": [
+    480,
+    300
+  ],
+  "scale": 1,
+  "content_review": "not_performed",
+  "purpose_review": "not_performed",
+  "spotlight": {
+    "opacity": 0.55,
+    "regions": [
+      {
+        "x": 30,
+        "y": 74,
+        "width": 406,
+        "height": 40
+      }
+    ]
+  }
+}

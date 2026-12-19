@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "source": {
+    "sha256": "a344a61e539f3c935534772d759d2c27334df5a07c62c78339e0ee45ad39882b",
+    "width": 2400,
+    "height": 1626,
+    "format": "PNG"
+  },
+  "brief": "Show where to search Python.org while retaining header and navigation for orientation; the revision also keeps the Python logo clear.",
+  "crop": {
+    "x": 0,
+    "y": 94,
+    "width": 2400,
+    "height": 338
+  },
+  "padding": 24,
+  "background": "#EDF2F7",
+  "spotlight": {
+    "opacity": 0.55,
+    "regions": [
+      {
+        "x": 1498,
+        "y": 160,
+        "width": 686,
+        "height": 120
+      }
+    ]
+  }
+}

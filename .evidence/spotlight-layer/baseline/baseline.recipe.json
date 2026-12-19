@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "source": {
+    "sha256": "a344a61e539f3c935534772d759d2c27334df5a07c62c78339e0ee45ad39882b",
+    "width": 2400,
+    "height": 1626,
+    "format": "PNG"
+  },
+  "brief": "Show Python search controls while keeping site orientation",
+  "crop": {
+    "x": 0,
+    "y": 0,
+    "width": 1200,
+    "height": 400
+  },
+  "padding": 24,
+  "background": "#E8ECF2"
+}

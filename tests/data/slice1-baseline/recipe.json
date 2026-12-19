@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "source": {
+    "sha256": "5d8f5c6b7c5c81bedca36919d932f0fe4bf9ed9e659e8e3dc8fbadf34574c7d3",
+    "width": 40,
+    "height": 30,
+    "format": "PNG"
+  },
+  "brief": "Slice 1 baseline: the pre-change render of an unchanged recipe.",
+  "crop": {
+    "x": 0,
+    "y": 0,
+    "width": 40,
+    "height": 30
+  },
+  "padding": {
+    "top": 2,
+    "right": 4,
+    "bottom": 6,
+    "left": 8
+  },
+  "background": "#F6F7F9"
+}

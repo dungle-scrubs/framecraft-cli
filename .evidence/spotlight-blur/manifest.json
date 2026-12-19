@@ -1,0 +1,79 @@
+{
+  "fixture_sha256": "81bd2a34fe96fe3730076a2b7239383abe87d19de5f1f5a0991ae29797c9466f",
+  "variants": [
+    {
+      "name": "00-plain",
+      "description": "No treatment: identity framing of the fixture.",
+      "spotlight": null,
+      "output_sha256": "81bd2a34fe96fe3730076a2b7239383abe87d19de5f1f5a0991ae29797c9466f"
+    },
+    {
+      "name": "01-strong-dim",
+      "description": "Historic stronger dimming at opacity 0.55, square window.",
+      "spotlight": {
+        "opacity": 0.55,
+        "regions": [
+          {
+            "x": 30,
+            "y": 74,
+            "width": 406,
+            "height": 40
+          }
+        ]
+      },
+      "output_sha256": "cb8521cb17eb6bdcceaa9d0b59e52bb9531c4e8ec1001af65b1e89754af410b0"
+    },
+    {
+      "name": "02-gentle-dim",
+      "description": "Gentle dimming at the recommended starting opacity 0.25, square window.",
+      "spotlight": {
+        "opacity": 0.25,
+        "regions": [
+          {
+            "x": 30,
+            "y": 74,
+            "width": 406,
+            "height": 40
+          }
+        ]
+      },
+      "output_sha256": "a20c8cc9bd3f57c2abad150711ca52d2c9bf88d57f2616ff804bd002eb2d244f"
+    },
+    {
+      "name": "03-blur-only",
+      "description": "Surrounding blur without dimming: opacity 0, blur_radius 10, rounded window.",
+      "spotlight": {
+        "opacity": 0,
+        "blur_radius": 10,
+        "regions": [
+          {
+            "x": 30,
+            "y": 74,
+            "width": 406,
+            "height": 40,
+            "corner_radius": 8
+          }
+        ]
+      },
+      "output_sha256": "ef05b563f763310cd798cfdc90d6886dc7782eb481eb8fc255d316c60779ed93"
+    },
+    {
+      "name": "04-rounded-blur-gentle-dim",
+      "description": "Rounded window with surrounding blur plus gentle dimming at 0.25.",
+      "spotlight": {
+        "opacity": 0.25,
+        "blur_radius": 10,
+        "regions": [
+          {
+            "x": 30,
+            "y": 74,
+            "width": 406,
+            "height": 40,
+            "corner_radius": 8
+          }
+        ]
+      },
+      "output_sha256": "fd859740eb172670d0bb7526fb14836cc4a7752773cbd8dab6be229d9c1afc4c"
+    }
+  ]
+}

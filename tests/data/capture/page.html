@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Framecraft capture fixture</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #FFFFFF;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 14px;
+  }
+  /* Fixed-size, absolutely positioned flat-coloured boxes: every device
+     pixel inside a box is exactly its colour, so a capture's target
+     rectangles can be verified pixel by pixel. Integer positions and sizes
+     keep the CSS-to-device-pixel arithmetic exact at scale 1 and 2. */
+  .box { position: absolute; }
+  #box-green  { left: 20px;  top: 16px;  width: 60px; height: 40px; background: #34C759; }
+  #box-blue   { left: 120px; top: 60px;  width: 80px; height: 50px; background: #0A84FF; }
+  #box-amber  { left: 240px; top: 120px; width: 50px; height: 50px; background: #FF9F0A; }
+  #toolbar {
+    position: absolute;
+    left: 0; top: 200px;
+    width: 400px; height: 44px;
+    background: #F2F2F7;
+    border: 1px solid #D1D1D6;
+    box-sizing: border-box;
+  }
+  #toolbar button {
+    margin: 6px 8px;
+    padding: 4px 10px;
+  }
+  #toolbar input {
+    margin: 6px 8px;
+    width: 160px;
+  }
+  /* A role-only control and a heading, for --auto-targets naming. */
+  #toggle {
+    position: absolute;
+    left: 300px;
+    top: 8px;
+    padding: 4px 8px;
+    border: 1px solid #8E8E93;
+    background: #FFFFFF;
+  }
+  #page-title {
+    position: absolute;
+    left: 8px;
+    top: 158px;
+    margin: 0;
+    font-size: 16px;
+  }
+  /* A tall section that overflows the default viewport, for --full-page. */
+  #tall {
+    position: absolute;
+    left: 0; top: 260px;
+    width: 400px; height: 2400px;
+    background: #E5E5EA;
+  }
+  #tall p { margin: 0; padding: 8px; }
+</style>
+</head>
+<body>
+  <div class="box" id="box-green"></div>
+  <div class="box" id="box-blue"></div>
+  <div class="box" id="box-amber"></div>
+  <div id="toolbar">
+    <button id="save-btn" aria-label="Save changes">Save</button>
+    <input id="name-input" type="text" name="full_name" placeholder="Your name">
+    <div id="toggle" role="button" tabindex="0" aria-label="Toggle panel">Toggle</div>
+  </div>
+  <h2 id="page-title">Settings</h2>
+  <div id="tall"><p id="deep-note">bottom section</p></div>
+</body>
+</html>

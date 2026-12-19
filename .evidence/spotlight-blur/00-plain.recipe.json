@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "source": {
+    "sha256": "81bd2a34fe96fe3730076a2b7239383abe87d19de5f1f5a0991ae29797c9466f",
+    "width": 480,
+    "height": 300,
+    "format": "PNG"
+  },
+  "brief": "No treatment: identity framing of the fixture.",
+  "crop": {
+    "x": 0,
+    "y": 0,
+    "width": 480,
+    "height": 300
+  },
+  "padding": 0,
+  "background": "#FFFFFF"
+}

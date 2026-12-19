@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Record fixture</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Helvetica, Arial, sans-serif;
+    background: #FFFFFF;
+  }
+  #button {
+    position: absolute;
+    left: 40px;
+    top: 40px;
+    width: 120px;
+    height: 44px;
+    background: #333333;
+    color: #FFFFFF;
+    text-align: center;
+    line-height: 44px;
+    font-size: 14px;
+    user-select: none;
+    cursor: pointer;
+  }
+  #box {
+    position: absolute;
+    left: 40px;
+    top: 120px;
+    width: 160px;
+    height: 90px;
+    background: #34C759;
+  }
+  #input {
+    position: absolute;
+    left: 40px;
+    top: 250px;
+    width: 220px;
+    height: 28px;
+    font-size: 14px;
+  }
+  #mirror {
+    position: absolute;
+    left: 40px;
+    top: 300px;
+    width: 0;
+    height: 16px;
+    background: #0A84FF;
+  }
+  #tall {
+    position: absolute;
+    top: 620px;
+    left: 0;
+    width: 100%;
+    height: 2400px;
+  }
+  .band {
+    height: 200px;
+    width: 100%;
+  }
+</style>
+</head>
+<body>
+<div id="button">Toggle colour</div>
+<div id="box"></div>
+<input id="input" placeholder="Type here" autocomplete="off">
+<div id="mirror"></div>
+<div id="tall">
+  <div class="band" style="background:#F2C94C"></div>
+  <div class="band" style="background:#BB6BD9"></div>
+  <div class="band" style="background:#EB5757"></div>
+  <div class="band" style="background:#56CCF2"></div>
+  <div class="band" style="background:#27AE60"></div>
+  <div class="band" style="background:#F2994A"></div>
+  <div class="band" style="background:#9B51E0"></div>
+  <div class="band" style="background:#2D9CDB"></div>
+  <div class="band" style="background:#6FCF97"></div>
+  <div class="band" style="background:#F2C94C"></div>
+  <div class="band" style="background:#BB6BD9"></div>
+  <div class="band" style="background:#EB5757"></div>
+</div>
+<script>
+  var box = document.getElementById('box');
+  var mirror = document.getElementById('mirror');
+  var pressed = false;
+  document.getElementById('button').addEventListener('click', function () {
+    pressed = !pressed;
+    box.style.background = pressed ? '#0A84FF' : '#34C759';
+  });
+  document.getElementById('input').addEventListener('input', function (event) {
+    var count = event.target.value.length;
+    mirror.style.width = (count * 16) + 'px';
+    mirror.style.background = count === 0 ? '#0A84FF'
+      : count < 4 ? '#34C759' : '#F2994A';
+  });
+</script>
+</body>
+</html>

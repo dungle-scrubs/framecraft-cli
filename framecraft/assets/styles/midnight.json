@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "name": "midnight",
+  "background": {
+    "type": "linear",
+    "from": "#1B1F2E",
+    "to": "#0D1018",
+    "angle": 0
+  },
+  "frame": {
+    "corner_radius": 16,
+    "shadow": {
+      "offset_x": 0,
+      "offset_y": 18,
+      "blur": 40,
+      "color": "#000000",
+      "opacity": 0.6
+    }
+  },
+  "spotlight": {
+    "opacity": 0.55
+  },
+  "texts": {
+    "headline": {
+      "font": "hand",
+      "size": 80,
+      "weight": 700,
+      "color": "#FFFFFF",
+      "glow": {
+        "color": "#FFC440",
+        "radius": 10
+      }
+    },
+    "note": {
+      "font": "sans",
+      "size": 28,
+      "weight": 550,
+      "color": "#F0F2F8",
+      "glow": {
+        "color": "#0D1018",
+        "radius": 8
+      }
+    }
+  },
+  "arrows": {
+    "default": {
+      "template": "tapered-v1",
+      "color": "#FFC440",
+      "shaft_width": 18,
+      "head_size": 48,
+      "bend": 0,
+      "rounding": 3,
+      "border_width": 0,
+      "glow_sigma": 4
+    }
+  }
+}

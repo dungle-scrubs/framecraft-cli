@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "name": "editorial",
+  "background": {
+    "type": "linear",
+    "from": "#F6F7F9",
+    "to": "#E4E8EF",
+    "angle": 0
+  },
+  "frame": {
+    "corner_radius": 14,
+    "shadow": {
+      "offset_x": 0,
+      "offset_y": 14,
+      "blur": 34,
+      "color": "#000000",
+      "opacity": 0.24
+    }
+  },
+  "spotlight": {
+    "opacity": 0.35
+  },
+  "texts": {
+    "headline": {
+      "font": "sans",
+      "size": 48,
+      "weight": 700,
+      "color": "#111827"
+    },
+    "note_title": {
+      "font": "sans",
+      "size": 30,
+      "weight": 650,
+      "color": "#111827"
+    },
+    "note_body": {
+      "font": "sans",
+      "size": 26,
+      "weight": 400,
+      "color": "#4B5563",
+      "line_height": 1.35
+    }
+  },
+  "arrows": {
+    "default": {
+      "template": "tapered-v1",
+      "color": "#E5484D",
+      "shaft_width": 14,
+      "head_size": 42,
+      "bend": 0,
+      "rounding": 3,
+      "border_width": 2,
+      "glow_sigma": 0
+    }
+  }
+}

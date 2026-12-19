@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "name": "studio",
+  "background": {
+    "type": "linear",
+    "from": "#F7F3EC",
+    "to": "#EDE6DA",
+    "angle": 0
+  },
+  "frame": {
+    "corner_radius": 16,
+    "shadow": {
+      "offset_x": 0,
+      "offset_y": 18,
+      "blur": 40,
+      "color": "#3B2F20",
+      "opacity": 0.22
+    }
+  },
+  "spotlight": {
+    "opacity": 0.55,
+    "color": "#FFFFFF"
+  },
+  "texts": {
+    "eyebrow": {
+      "font": "mono",
+      "size": 22,
+      "weight": 500,
+      "color": "#E4572E",
+      "transform": "upper",
+      "tracking": 3
+    },
+    "headline": {
+      "font": "serif",
+      "size": 64,
+      "weight": 600,
+      "color": "#1E1A16",
+      "line_height": 1.1
+    },
+    "subhead": {
+      "font": "sans",
+      "size": 26,
+      "weight": 400,
+      "color": "#5B544B"
+    },
+    "note_label": {
+      "font": "mono",
+      "size": 20,
+      "weight": 500,
+      "color": "#E4572E",
+      "tracking": 3
+    },
+    "note_title": {
+      "font": "sans",
+      "size": 30,
+      "weight": 650,
+      "color": "#1E1A16"
+    },
+    "note_body": {
+      "font": "sans",
+      "size": 24,
+      "weight": 400,
+      "color": "#5B544B",
+      "line_height": 1.35
+    }
+  },
+  "arrows": {
+    "default": {
+      "template": "tapered-v1",
+      "color": "#E4572E",
+      "shaft_width": 14,
+      "head_size": 42,
+      "bend": 0,
+      "rounding": 3,
+      "border_width": 0,
+      "glow_sigma": 0
+    },
+    "secondary": {
+      "template": "tapered-v1",
+      "color": "#6B645A",
+      "shaft_width": 14,
+      "head_size": 42,
+      "bend": 0,
+      "rounding": 3,
+      "border_width": 0,
+      "glow_sigma": 0
+    }
+  },
+  "badges": {
+    "step": {
+      "diameter": 40,
+      "color": "#E4572E",
+      "text_color": "#FFFFFF",
+      "font": "sans",
+      "weight": 700
+    }
+  },
+  "shapes": {
+    "focus": {
+      "type": "rect",
+      "corner_radius": 14,
+      "stroke": {
+        "color": "#E4572E",
+        "width": 4
+      },
+      "layer": "canvas"
+    },
+    "key": {
+      "type": "rect",
+      "fill": {
+        "color": "#E4572E",
+        "opacity": 0.12
+      }
+    }
+  }
+}

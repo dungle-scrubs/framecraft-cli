@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Framecraft expand nested fixture</title>
+<style>
+  /* An app shell whose panel holds a fixed-height box that scrolls. */
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #FFFFFF;
+    font-family: Helvetica, Arial, sans-serif;
+  }
+  body {
+    display: grid;
+    grid-template-rows: 40px 1fr 40px;
+  }
+  #header {
+    background: #1C1C1E;
+    color: #FFFFFF;
+    box-sizing: border-box;
+    padding: 12px;
+  }
+  #panel {
+    overflow: auto;
+    min-height: 0;
+    background: #F2F2F7;
+  }
+  #footer {
+    background: #3A3A3C;
+    color: #FFFFFF;
+    box-sizing: border-box;
+    padding: 12px;
+  }
+  #box {
+    height: 200px;
+    overflow-y: scroll;
+    background: #E5E5EA;
+  }
+  /* Flat-coloured rows: every pixel of a row is exactly its colour, so a
+     capture's target rectangle can be verified pixel by pixel. */
+  .box-row { height: 60px; box-sizing: border-box; }
+  .row { height: 50px; box-sizing: border-box; }
+  #box-row-1 { background: #FF9F0A; }
+  #box-row-2 { background: #FF375F; }
+  #box-row-3 { background: #30D158; }
+  #box-row-4 { background: #64D2FF; }
+  #panel-row-1 { background: #FFD60A; }
+  #panel-row-2 { background: #5AC8FA; }
+  #panel-row-3 { background: #FF6482; }
+  #panel-row-4 { background: #A1D99B; }
+  #panel-row-5 { background: #ACB6C8; }
+  #panel-row-6 { background: #BF5AF2; }
+</style>
+</head>
+<body>
+  <div id="header">Header</div>
+  <div id="panel">
+    <div id="box">
+      <div class="box-row" id="box-row-1"></div>
+      <div class="box-row" id="box-row-2"></div>
+      <div class="box-row" id="box-row-3"></div>
+      <div class="box-row" id="box-row-4"></div>
+    </div>
+    <div class="row" id="panel-row-1"></div>
+    <div class="row" id="panel-row-2"></div>
+    <div class="row" id="panel-row-3"></div>
+    <div class="row" id="panel-row-4"></div>
+    <div class="row" id="panel-row-5"></div>
+    <div class="row" id="panel-row-6"></div>
+  </div>
+  <div id="footer">Footer</div>
+</body>
+</html>

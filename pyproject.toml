@@ -1,0 +1,42 @@
+[project]
+name = "framecraft"
+dynamic = ["version"]
+description = "Every screenshot in your article looks like it came from the same hand."
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "pillow==12.3.0",
+    "resvg-py==0.5.0",
+]
+
+[project.scripts]
+framecraft = "framecraft.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "framecraft/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["framecraft"]
+
+[dependency-groups]
+dev = [
+    "ruff==0.17.4",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"

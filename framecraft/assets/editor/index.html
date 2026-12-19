@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>framecraft editor: __FRAMECRAFT_PROJECT__</title>
+<style>
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  background: #17181B;
+  color: #E8EAED;
+  user-select: none;
+}
+#bar {
+  flex: 0 0 48px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 16px;
+  background: #202126;
+  border-bottom: 1px solid #33363D;
+}
+#project {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+#readout {
+  flex: 0 0 176px;
+  width: 176px;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+  color: #9AA0A8;
+}
+#undo {
+  flex: 0 0 80px;
+  width: 80px;
+  height: 30px;
+  border: 1px solid #4A4E55;
+  border-radius: 6px;
+  background: #2B2E34;
+  color: #E8EAED;
+  font: inherit;
+}
+#undo:hover { background: #34383F; }
+#undo:active { background: #3D4148; }
+#status {
+  flex: 0 0 320px;
+  width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  color: #9AA0A8;
+}
+#stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+#frame { position: relative; flex: none; }
+#render { display: block; width: 100%; height: 100%; }
+#overlays { position: absolute; inset: 0; }
+.item {
+  position: absolute;
+  box-sizing: border-box;
+  touch-action: none;
+}
+.item.movable { border: 1px solid #00C2FF; cursor: grab; }
+.item.movable.dragging { cursor: grabbing; }
+.item.fixed { border: 1px dashed #8A8F98; }
+.item.movable:focus { box-shadow: 0 0 0 3px rgba(0, 194, 255, 0.5); }
+.item.fixed:focus { box-shadow: 0 0 0 3px rgba(138, 143, 152, 0.5); }
+#tip {
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+  padding: 3px 7px;
+  border: 1px solid #4A4E55;
+  border-radius: 5px;
+  background: #1E1A16;
+  color: #FFFFFF;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12px;
+  white-space: nowrap;
+}
+#tip[hidden] { display: none; }
+</style>
+</head>
+<body>
+<header id="bar">
+  <span id="project">__FRAMECRAFT_PROJECT__</span>
+  <span id="readout"></span>
+  <button id="undo" type="button">Undo</button>
+  <span id="status"></span>
+</header>
+<main id="stage">
+  <div id="frame">
+    <img id="render" alt="project render">
+    <div id="overlays"></div>
+  </div>
+</main>
+<div id="tip" hidden></div>
+<script>
+(() => {
+  "use strict";
+
+  const TOKEN = new URLSearchParams(window.location.search).get("token") || "";
+  const stage = document.getElementById("stage");
+  const frame = document.getElementById("frame");
+  const render = document.getElementById("render");
+  const overlays = document.getElementById("overlays");
+  const readout = document.getElementById("readout");
+  const statusEl = document.getElementById("status");
+  const undoButton = document.getElementById("undo");
+  const tip = document.getElementById("tip");
+
+  const MIN_POINT_BOX = 10;
+  const KEY_IDLE_MS = 300;
+  const POLL_MS = 1000;
+  const ARROW_STEPS = {
+    ArrowLeft: [-1, 0],
+    ArrowRight: [1, 0],
+    ArrowUp: [0, -1],
+    ArrowDown: [0, 1],
+  };
+
+  let sha = null;
+  let canvasBox = null;
+  let nativeSize = null;
+  let items = [];
+  let scale = 1;
+  let busy = false;
+  let dragging = null;
+  let keyEdit = null;
+  let renderUrl = null;
+
+  function itemById(id) {
+    return items.find((item) => item.id === id) || null;
+  }
+
+  function setStatus(text, title) {
+    statusEl.textContent = text || "";
+    if (title) {
+      statusEl.title = title;
+    } else {
+      statusEl.removeAttribute("title");
+    }
+  }
+
+  async function api(path, options) {
+    const init = options || {};
+    const headers = Object.assign({"X-Framecraft-Token": TOKEN}, init.headers || {});
+    const response = await fetch(path, {method: init.method || "GET", headers: headers, body: init.body});
+    const body = await response.json();
+    return {status: response.status, body: body};
+  }
+
+  function layout() {
+    if (!nativeSize) {
+      return;
+    }
+    const width = stage.clientWidth;
+    const height = stage.clientHeight;
+    if (width < 1 || height < 1) {
+      return;
+    }
+    const fit = Math.min(width / nativeSize[0], height / nativeSize[1]);
+    const shownWidth = Math.max(1, Math.round(nativeSize[0] * fit));
+    const shownHeight = Math.max(1, Math.round(nativeSize[1] * fit));
+    scale = shownWidth / nativeSize[0];
+    frame.style.width = shownWidth + "px";
+    frame.style.height = shownHeight + "px";
+  }
+
+  function place(el, bounds, dx, dy) {
+    const shiftX = dx || 0;
+    const shiftY = dy || 0;
+    let left = (bounds.x + shiftX - canvasBox.x) * scale;
+    let top = (bounds.y + shiftY - canvasBox.y) * scale;
+    let width = Math.max(1, bounds.width * scale);
+    let height = Math.max(1, bounds.height * scale);
+    if (el.dataset.kind === "arrow-point") {
+      left -= (MIN_POINT_BOX - width) / 2;
+      top -= (MIN_POINT_BOX - height) / 2;
+      width = Math.max(width, MIN_POINT_BOX);
+      height = Math.max(height, MIN_POINT_BOX);
+    }
+    el.style.left = left + "px";
+    el.style.top = top + "px";
+    el.style.width = width + "px";
+    el.style.height = height + "px";
+  }
+
+  function snapBack(el, id) {
+    const item = itemById(id);
+    if (item) {
+      place(el, item.bounds);
+    }
+  }
+
+  function buildOverlays() {
+    const active = document.activeElement;
+    const focusId = active && active.dataset ? active.dataset.id : null;
+    overlays.textContent = "";
+    for (const item of items) {
+      const el = document.createElement("div");
+      el.className = "item " + (item.movable ? "movable" : "fixed");
+      el.dataset.id = item.id;
+      el.dataset.kind = item.kind;
+      el.tabIndex = 0;
+      el.setAttribute("aria-label", item.id);
+      place(el, item.bounds);
+      attachItem(el, item);
+      overlays.appendChild(el);
+    }
+    if (focusId) {
+      const restore = overlays.querySelector('[data-id="' + focusId + '"]');
+      if (restore) {
+        restore.focus();
+      }
+    }
+  }
+
+  function attachItem(el, item) {
+    el.addEventListener("pointerenter", (event) => showTip(item, event));
+    el.addEventListener("pointerleave", hideTip);
+    el.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0 || dragging) {
+        return;
+      }
+      el.focus();
+      if (!item.movable) {
+        return;
+      }
+      event.preventDefault();
+      dragging = {
+        el: el,
+        id: item.id,
+        base: item.bounds,
+        startX: event.clientX,
+        startY: event.clientY,
+        dx: 0,
+        dy: 0,
+      };
+      el.classList.add("dragging");
+      el.setPointerCapture(event.pointerId);
+      hideTip();
+    });
+    el.addEventListener("pointermove", (event) => {
+      if (!dragging || dragging.el !== el) {
+        showTip(item, event);
+        return;
+      }
+      dragging.dx = Math.round((event.clientX - dragging.startX) / scale);
+      dragging.dy = Math.round((event.clientY - dragging.startY) / scale);
+      place(el, dragging.base, dragging.dx, dragging.dy);
+    });
+    el.addEventListener("pointerup", () => {
+      if (!dragging || dragging.el !== el) {
+        return;
+      }
+      const edit = dragging;
+      dragging = null;
+      el.classList.remove("dragging");
+      el.focus();
+      if (edit.dx !== 0 || edit.dy !== 0) {
+        postMove(edit.id, edit.dx, edit.dy, el);
+      }
+    });
+    el.addEventListener("pointercancel", () => {
+      if (!dragging || dragging.el !== el) {
+        return;
+      }
+      dragging = null;
+      el.classList.remove("dragging");
+      place(el, item.bounds);
+    });
+    el.addEventListener("keydown", (event) => onItemKey(event, el, item));
+  }
+
+  function onItemKey(event, el, item) {
+    const step = ARROW_STEPS[event.key];
+    if (!step) {
+      return;
+    }
+    event.preventDefault();
+    if (!item.movable) {
+      setStatus(item.reason || "this item is fixed");
+      return;
+    }
+    if (!keyEdit || keyEdit.id !== item.id) {
+      if (keyEdit && keyEdit.timer) {
+        clearTimeout(keyEdit.timer);
+      }
+      keyEdit = {id: item.id, el: el, dx: 0, dy: 0, timer: 0};
+    }
+    const distance = event.shiftKey ? 10 : 1;
+    keyEdit.dx += step[0] * distance;
+    keyEdit.dy += step[1] * distance;
+    place(el, item.bounds, keyEdit.dx, keyEdit.dy);
+    if (keyEdit.timer) {
+      clearTimeout(keyEdit.timer);
+    }
+    keyEdit.timer = setTimeout(() => {
+      const edit = keyEdit;
+      keyEdit = null;
+      if (edit && (edit.dx !== 0 || edit.dy !== 0)) {
+        postMove(edit.id, edit.dx, edit.dy, edit.el);
+      }
+    }, KEY_IDLE_MS);
+  }
+
+  async function postMove(id, dx, dy, el) {
+    if (busy) {
+      snapBack(el, id);
+      return;
+    }
+    busy = true;
+    try {
+      const answer = await api("/api/move", {
+        method: "POST",
+        body: JSON.stringify({recipe_sha256: sha, id: id, dx: dx, dy: dy}),
+      });
+      if (answer.status === 200) {
+        setStatus("Saved");
+        applyState(answer.body);
+        return;
+      }
+      snapBack(el, id);
+      if (answer.status === 422) {
+        setStatus("Invalid: " + answer.body.error, answer.body.error);
+      } else {
+        setStatus(answer.body.error, answer.body.error);
+        refresh();
+      }
+    } catch (error) {
+      snapBack(el, id);
+      setStatus("network error: " + error);
+    } finally {
+      busy = false;
+    }
+  }
+
+  function applyState(state) {
+    if (state.error !== null && state.error !== undefined) {
+      setStatus("Invalid: " + state.error, state.error);
+      return;
+    }
+    sha = state.recipe_sha256;
+    nativeSize = state.native_size;
+    canvasBox = state.canvas;
+    items = state.items;
+    layout();
+    buildOverlays();
+    loadRender();
+  }
+
+  async function loadRender() {
+    if (!sha) {
+      return;
+    }
+    const wanted = sha;
+    let response;
+    try {
+      response = await fetch("/api/render.png?v=" + encodeURIComponent(wanted), {
+        headers: {"X-Framecraft-Token": TOKEN},
+      });
+    } catch (error) {
+      return;
+    }
+    if (!response.ok) {
+      return;
+    }
+    const blob = await response.blob();
+    const url = URL.createObjectURL(blob);
+    const pending = new Image();
+    pending.onload = () => {
+      if (wanted !== sha) {
+        URL.revokeObjectURL(url);
+        return;
+      }
+      const previous = renderUrl;
+      renderUrl = url;
+      render.src = url;
+      if (previous) {
+        URL.revokeObjectURL(previous);
+      }
+    };
+    pending.src = url;
+  }
+
+  async function poll() {
+    if (dragging || keyEdit || busy || document.hidden) {
+      return;
+    }
+    try {
+      const answer = await api("/api/state");
+      if (answer.status !== 200) {
+        return;
+      }
+      const state = answer.body;
+      if (state.error !== null && state.error !== undefined) {
+        if (sha !== null) {
+          setStatus("Invalid: " + state.error, state.error);
+        }
+        return;
+      }
+      if (state.recipe_sha256 !== sha) {
+        applyState(state);
+      }
+    } catch (error) {
+      // The next poll retries.
+    }
+  }
+
+  async function refresh() {
+    try {
+      const answer = await api("/api/state");
+      if (answer.status === 200) {
+        applyState(answer.body);
+      }
+    } catch (error) {
+      // The next poll retries.
+    }
+  }
+
+  undoButton.addEventListener("click", async () => {
+    if (busy) {
+      return;
+    }
+    busy = true;
+    try {
+      const answer = await api("/api/undo", {method: "POST"});
+      if (answer.status === 200) {
+        applyState(answer.body);
+      } else {
+        setStatus(answer.body.error, answer.body.error);
+      }
+    } catch (error) {
+      setStatus("network error: " + error);
+    } finally {
+      busy = false;
+    }
+  });
+
+  frame.addEventListener("pointermove", (event) => {
+    if (!canvasBox) {
+      return;
+    }
+    const box = frame.getBoundingClientRect();
+    const x = Math.round(canvasBox.x + (event.clientX - box.left) / scale);
+    const y = Math.round(canvasBox.y + (event.clientY - box.top) / scale);
+    readout.textContent = "x " + x + "  y " + y;
+  });
+  frame.addEventListener("pointerleave", () => {
+    readout.textContent = "";
+  });
+
+  function showTip(item, event) {
+    tip.textContent = item.id;
+    tip.hidden = false;
+    const x = Math.min(event.clientX + 12, window.innerWidth - tip.offsetWidth - 8);
+    const y = Math.min(event.clientY + 14, window.innerHeight - tip.offsetHeight - 8);
+    tip.style.left = Math.max(8, x) + "px";
+    tip.style.top = Math.max(8, y) + "px";
+  }
+
+  function hideTip() {
+    tip.hidden = true;
+  }
+
+  window.addEventListener("resize", () => {
+    layout();
+    buildOverlays();
+  });
+
+  refresh();
+  window.setInterval(poll, POLL_MS);
+})();
+</script>
+</body>
+</html>

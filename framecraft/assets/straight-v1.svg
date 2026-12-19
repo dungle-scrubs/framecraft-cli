@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  framecraft straight-v1: the uniform-width packaged arrow profile,
+  a shaft as wide at the tail as at the head base, under the same
+  rigid head. Treatments are parameter combinations of a packaged
+  profile, never new shapes. The metadata element below is the
+  machine-readable contract; schema fit rules and raster geometry
+  consume exactly these facts, and renders record this file's SHA-256.
+  Regenerate with .evidence/styled-svg-arrows/generate_profile_asset.py.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="368" height="116" viewBox="-34 -58 368 116">
+  <title>framecraft straight-v1 canonical arrow profile</title>
+  <metadata id="framecraft-profile">{"template":"straight-v1","version":1,"tail_width_ratio":1,"taper_exponent":1,"head_length_ratio":1,"head_half_ratio":0.42}</metadata>
+  <path d="M 0.00 10.00 L 9.08 10.00 L 18.15 10.00 L 27.23 10.00 L 36.31 10.00 L 45.38 10.00 L 54.46 10.00 L 63.54 10.00 L 72.62 10.00 L 81.69 10.00 L 90.77 10.00 L 99.85 10.00 L 108.92 10.00 L 118.00 10.00 L 127.08 10.00 L 136.15 10.00 L 145.23 10.00 L 154.31 10.00 L 163.38 10.00 L 172.46 10.00 L 181.54 10.00 L 190.62 10.00 L 199.69 10.00 L 208.77 10.00 L 217.85 10.00 L 226.92 10.00 L 236.00 10.00 L 236.00 -10.00 L 226.92 -10.00 L 217.85 -10.00 L 208.77 -10.00 L 199.69 -10.00 L 190.62 -10.00 L 181.54 -10.00 L 172.46 -10.00 L 163.38 -10.00 L 154.31 -10.00 L 145.23 -10.00 L 136.15 -10.00 L 127.08 -10.00 L 118.00 -10.00 L 108.92 -10.00 L 99.85 -10.00 L 90.77 -10.00 L 81.69 -10.00 L 72.62 -10.00 L 63.54 -10.00 L 54.46 -10.00 L 45.38 -10.00 L 36.31 -10.00 L 27.23 -10.00 L 18.15 -10.00 L 9.08 -10.00 L 0.00 -10.00 L -3.42 -9.40 L -6.43 -7.66 L -8.66 -5.00 L -9.85 -1.74 L -9.85 1.74 L -8.66 5.00 L -6.43 7.66 L -3.42 9.40 Z M 230.00 30.60 Q 230.00 33.60 232.77 32.44 L 307.23 1.16 Q 310.00 0.00 307.23 -1.16 L 232.77 -32.44 Q 230.00 -33.60 230.00 -30.60 Z" fill="#E5484D"/>
+</svg>

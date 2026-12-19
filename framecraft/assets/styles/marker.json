@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "name": "marker",
+  "background": "#FBF7F0",
+  "frame": {
+    "corner_radius": 18,
+    "shadow": {
+      "offset_x": 0,
+      "offset_y": 10,
+      "blur": 28,
+      "color": "#000000",
+      "opacity": 0.28
+    }
+  },
+  "spotlight": {
+    "opacity": 0.4
+  },
+  "texts": {
+    "headline": {
+      "font": "hand",
+      "size": 84,
+      "weight": 700,
+      "color": "#1F1F28",
+      "line_height": 1.05,
+      "underline": {
+        "color": "#E5484D",
+        "width": 6,
+        "style": "wave"
+      }
+    },
+    "note": {
+      "font": "hand",
+      "size": 46,
+      "weight": 600,
+      "color": "#B01822",
+      "line_height": 1.1
+    }
+  },
+  "arrows": {
+    "default": {
+      "template": "tapered-v1",
+      "color": "#E5484D",
+      "shaft_width": 18,
+      "head_size": 48,
+      "bend": 0,
+      "rounding": 3,
+      "border_width": 3,
+      "glow_sigma": 0
+    }
+  }
+}

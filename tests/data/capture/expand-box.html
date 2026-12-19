@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Framecraft expand box fixture</title>
+<style>
+  /* A normally scrolling document with one fixed-height box that scrolls. */
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #FFFFFF;
+    font-family: Helvetica, Arial, sans-serif;
+  }
+  #intro { height: 40px; background: #1C1C1E; }
+  #box {
+    height: 200px;
+    overflow-y: scroll;
+    background: #F2F2F7;
+  }
+  #after { height: 60px; background: #3A3A3C; }
+  /* Flat-coloured rows: every pixel of a row is exactly its colour, so a
+     capture's target rectangle can be verified pixel by pixel. */
+  .box-row { height: 60px; box-sizing: border-box; }
+  #box-row-1 { background: #FF9F0A; }
+  #box-row-2 { background: #FF375F; }
+  #box-row-3 { background: #30D158; }
+  #box-row-4 { background: #64D2FF; }
+</style>
+</head>
+<body>
+  <div id="intro"></div>
+  <div id="box">
+    <div class="box-row" id="box-row-1"></div>
+    <div class="box-row" id="box-row-2"></div>
+    <div class="box-row" id="box-row-3"></div>
+    <div class="box-row" id="box-row-4"></div>
+  </div>
+  <div id="after"></div>
+</body>
+</html>

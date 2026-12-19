@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  framecraft tapered-v1: the one packaged arrow profile every styled
+  arrow renders from. Treatments are parameter combinations of this
+  profile, never new shapes. The metadata element below is the
+  machine-readable contract; schema fit rules and raster geometry
+  consume exactly these facts, and renders record this file's SHA-256.
+  Regenerate with .evidence/styled-svg-arrows/generate_profile_asset.py.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="363" height="116" viewBox="-29 -58 363 116">
+  <title>framecraft tapered-v1 canonical arrow profile</title>
+  <metadata id="framecraft-profile">{"template":"tapered-v1","version":1,"tail_width_ratio":0.42,"taper_exponent":1.5,"head_length_ratio":1,"head_half_ratio":0.42}</metadata>
+  <path d="M 0.00 4.20 L 9.08 4.24 L 18.15 4.32 L 27.23 4.43 L 36.31 4.55 L 45.38 4.69 L 54.46 4.84 L 63.54 5.01 L 72.62 5.19 L 81.69 5.38 L 90.77 5.58 L 99.85 5.80 L 108.92 6.02 L 118.00 6.25 L 127.08 6.49 L 136.15 6.74 L 145.23 7.00 L 154.31 7.27 L 163.38 7.54 L 172.46 7.82 L 181.54 8.11 L 190.62 8.41 L 199.69 8.71 L 208.77 9.03 L 217.85 9.34 L 226.92 9.67 L 236.00 10.00 L 236.00 -10.00 L 226.92 -9.67 L 217.85 -9.34 L 208.77 -9.03 L 199.69 -8.71 L 190.62 -8.41 L 181.54 -8.11 L 172.46 -7.82 L 163.38 -7.54 L 154.31 -7.27 L 145.23 -7.00 L 136.15 -6.74 L 127.08 -6.49 L 118.00 -6.25 L 108.92 -6.02 L 99.85 -5.80 L 90.77 -5.58 L 81.69 -5.38 L 72.62 -5.19 L 63.54 -5.01 L 54.46 -4.84 L 45.38 -4.69 L 36.31 -4.55 L 27.23 -4.43 L 18.15 -4.32 L 9.08 -4.24 L 0.00 -4.20 L -1.44 -3.95 L -2.70 -3.22 L -3.64 -2.10 L -4.14 -0.73 L -4.14 0.73 L -3.64 2.10 L -2.70 3.22 L -1.44 3.95 Z M 230.00 30.60 Q 230.00 33.60 232.77 32.44 L 307.23 1.16 Q 310.00 0.00 307.23 -1.16 L 232.77 -32.44 Q 230.00 -33.60 230.00 -30.60 Z" fill="#E5484D"/>
+</svg>
