@@ -1,7 +1,7 @@
 [project]
 name = "framecraft"
 dynamic = ["version"]
-description = "Every screenshot in your article looks like it came from the same hand."
+description = "Let coding agents create consistent, annotated screenshots."
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]

@@ -1,32 +1,16 @@
 # Framecraft
 
-Every screenshot in your article looks like it came from the same hand.
+Let coding agents create consistent, annotated screenshots.
 
-Framecraft makes the annotated screenshots that go in a help article.
-Annotate ten captures by hand in CleanShot and the padding, the arrows
-and the lettering drift from one image to the next. Here you, or a coding
-agent working for you, describe each image in a small JSON recipe that
-names one house style, and every crop, spotlight, note and arrow is drawn
-from it. The original capture is never altered, so a different crop, a
-hidden email address or a moved note is one edit and a re-render.
+Framecraft gives your agent the tools to capture, annotate and revise
+screenshots without manual editing. Use it for a single screenshot or a
+whole sequence, with consistent typography, arrows, highlights and framing
+throughout.
 
-```console
-$ framecraft capture https://www.python.org search \
-    --brief "Show where the site search is" \
-    --target search=#id-search-field --style studio
-{
-  ...
-  "targets": {
-    "search": { "x": 1603, "y": 178, "width": 449, "height": 76 }
-  },
-  "style": "studio"
-}
-$ $EDITOR search/recipe.json    # spotlight and point at the target "search"
-$ framecraft render search search.png
-{ ... "output_size": [1400, 742], "native_size": [3130, 1660], "format": "PNG" }
-```
+It's particularly useful for support documentation, where screenshots need
+to look consistent across articles and stay current as the interface changes.
 
-![The python.org search box spotlighted, outlined and pointed at by a margin note](docs/images/search.png)
+![A margin note and arrow point to the highlighted search box on Python.org](docs/images/search.png)
 
 ## Install
 
@@ -49,9 +33,21 @@ Three commands need a tool that is not a Python package:
 
 ### Capture a page and point at a control
 
-`capture` loads the URL in a private headless Chrome and saves each
-element you name as a target. The recipe then refers to the target by
-name. Add these fields to the recipe from the `studio` capture above.
+Give your coding agent a task like this one.
+
+> Capture the Python.org homepage. Highlight the search box and point to it
+> with an arrow. Use the Studio style and save the result as search.png.
+
+This command captures the page and names the search box as a target.
+
+```sh
+framecraft capture https://www.python.org search \
+  --brief "Show where the site search is" \
+  --target search=#id-search-field --style studio
+```
+
+The agent adds these fields to `search/recipe.json` and runs
+`framecraft render search search.png`.
 
 ```json
 "spotlight": { "regions": [ { "target": "search", "outset": 16, "corner_radius": 14 } ] },
@@ -102,10 +98,12 @@ can be read off it. On macOS, `ocr` prints every visible label with its
 box, in the shape the recipe's `targets` accept. Text recognition makes
 mistakes, so confirm a box with `preview --targets` before relying on it.
 
-### Keep every image in an article consistent
+### Keep screenshots consistent across updates
 
-A style is a JSON file of named presets. A recipe names the style once,
-and each note, badge, shape and arrow takes a preset.
+Have your agent use the same style for each screenshot. When a control
+moves, the agent can capture that page in a new project and reuse the
+annotations that refer to the control by name. The other screenshots
+stay the same.
 
 ```sh
 framecraft styles                      # marker, editorial, midnight, studio
@@ -192,7 +190,7 @@ Full references:
 - [Recordings](docs/record.md)
 - [Editor](docs/editor.md)
 
-## Development
+## Contributing
 
 This repository contains a source snapshot of Framecraft 0.1.0. To run
 the CLI tests and check formatting from the checkout, use
